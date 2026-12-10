@@ -1,0 +1,36 @@
+{
+  "name": "tem1-wedding",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "predev": "node -e \"const fs=require('fs');if(fs.existsSync('.next-dev/cache/webpack'))fs.rmSync('.next-dev',{recursive:true,force:true})\"",
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.13",
+    "framer-motion": "^15.0.2",
+    "lucide-react": "^1.89.0",
+    "next": "15.5.29",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-hook-form": "^7.93.0",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.29",
+    "eslint-config-prettier": "^10.2.0",
+    "prettier": "^3.10.2",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

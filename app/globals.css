@@ -1,0 +1,418 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Gujarati Royal Palette */
+  --kumkum-red: #b3122b;
+  --deep-maroon: #5a0f1e;
+  --haldi-yellow: #f4b41a;
+  --royal-gold: #c9a227;
+  --royal-gold-light: #f3de8a;
+  --royal-gold-deep: #8c660e;
+  --ivory-cream: #fff8ec;
+  --warm-parchment: #fdf2dc;
+  --mehndi-green: #4f6b2c;
+  --saffron: #e8741e;
+
+  /* Layout & Touch Tokens */
+  --frame-max-width: 430px;
+  --tap-min-size: 44px;
+
+  /* Theme 1: કંકુ શાહી (Kumkum Royal) */
+  --theme-primary: var(--kumkum-red);
+  --theme-primary-deep: var(--deep-maroon);
+  --theme-hero-mid: #4a0d19;
+  --theme-footer-end: #21040b;
+  --theme-accent: var(--royal-gold);
+  --theme-accent-bright: var(--haldi-yellow);
+  --theme-secondary: var(--saffron);
+  --theme-botanical: var(--mehndi-green);
+  --theme-bg: var(--ivory-cream);
+  --theme-bg-alt: var(--warm-parchment);
+  --theme-surface: #fffdf7;
+  --theme-text: #2a0810;
+  --theme-text-muted: #68363e;
+  --theme-border: rgba(201, 162, 39, 0.44);
+  --theme-backdrop-from: #3d0914;
+  --theme-backdrop-via: #5a0f1e;
+  --theme-backdrop-to: #2b060d;
+  --theme-shadow: 0 28px 80px -12px rgba(34, 4, 11, 0.55);
+
+  /* Gold Gradient Stops */
+  --gold-gradient: linear-gradient(
+    120deg,
+    #8c660e 0%,
+    #c9a227 25%,
+    #f6e39c 50%,
+    #c9a227 75%,
+    #8c660e 100%
+  );
+  --gold-gradient-dark-bg: linear-gradient(
+    120deg,
+    #d4af37 0%,
+    #fbe9a6 45%,
+    #e5bc4b 70%,
+    #fff1bd 100%
+  );
+}
+
+/* Theme 2: હળદર-મહેંદી (Haldi Mehndi) */
+[data-theme="haldi-mehndi"] {
+  --theme-primary: #4f6b2c;
+  --theme-primary-deep: #253812;
+  --theme-hero-mid: #324a1a;
+  --theme-footer-end: #152108;
+  --theme-accent: #d49e16;
+  --theme-accent-bright: #ffd147;
+  --theme-secondary: #e8741e;
+  --theme-botanical: #4f6b2c;
+  --theme-bg: #fff9e6;
+  --theme-bg-alt: #fcf0c8;
+  --theme-surface: #fffff7;
+  --theme-text: #1f2e10;
+  --theme-text-muted: #4b5d34;
+  --theme-border: rgba(212, 158, 22, 0.48);
+  --theme-backdrop-from: #223510;
+  --theme-backdrop-via: #354e1b;
+  --theme-backdrop-to: #17240a;
+  --theme-shadow: 0 28px 80px -12px rgba(23, 36, 10, 0.55);
+}
+
+/* Theme 3: પાટણ પટોળા (Patola Rani) */
+[data-theme="patola-magenta"] {
+  --theme-primary: #9e1349;
+  --theme-primary-deep: #4d0823;
+  --theme-hero-mid: #630c2e;
+  --theme-footer-end: #240310;
+  --theme-accent: #d4a024;
+  --theme-accent-bright: #f4b41a;
+  --theme-secondary: #0e6e6e;
+  --theme-botanical: #0e6e6e;
+  --theme-bg: #fff6f8;
+  --theme-bg-alt: #fbe8ee;
+  --theme-surface: #fffdfd;
+  --theme-text: #2e0717;
+  --theme-text-muted: #6c334a;
+  --theme-border: rgba(196, 140, 32, 0.45);
+  --theme-backdrop-from: #3e061c;
+  --theme-backdrop-via: #5c0b2b;
+  --theme-backdrop-to: #260311;
+  --theme-shadow: 0 28px 80px -12px rgba(45, 5, 22, 0.55);
+}
+
+/* Theme 4: મોરપિચ્છ (Morpankh Teal) */
+[data-theme="peacock-morpankh"] {
+  --theme-primary: #0b5d63;
+  --theme-primary-deep: #07353b;
+  --theme-hero-mid: #0b474d;
+  --theme-footer-end: #031e22;
+  --theme-accent: #d8a82e;
+  --theme-accent-bright: #f5cd58;
+  --theme-secondary: #3e6b3c;
+  --theme-botanical: #3e6b3c;
+  --theme-bg: #f6fbf9;
+  --theme-bg-alt: #e3f2ed;
+  --theme-surface: #fcfffe;
+  --theme-text: #092b2f;
+  --theme-text-muted: #345c60;
+  --theme-border: rgba(201, 162, 39, 0.48);
+  --theme-backdrop-from: #052b30;
+  --theme-backdrop-via: #09444a;
+  --theme-backdrop-to: #031a1d;
+  --theme-shadow: 0 28px 80px -12px rgba(4, 33, 37, 0.55);
+}
+
+/* Theme 5: કચ્છી બાંધણી કેસર (Kutch Bandhani Saffron) */
+[data-theme="bandhani-saffron"] {
+  --theme-primary: #c84b12;
+  --theme-primary-deep: #5e1d09;
+  --theme-hero-mid: #7b290e;
+  --theme-footer-end: #2b0c04;
+  --theme-accent: #d99b1c;
+  --theme-accent-bright: #f4b41a;
+  --theme-secondary: #b3122b;
+  --theme-botanical: #4f6b2c;
+  --theme-bg: #fff7ea;
+  --theme-bg-alt: #fde8cb;
+  --theme-surface: #fffcf6;
+  --theme-text: #321107;
+  --theme-text-muted: #6e3924;
+  --theme-border: rgba(217, 155, 28, 0.5);
+  --theme-backdrop-from: #491506;
+  --theme-backdrop-via: #6c220a;
+  --theme-backdrop-to: #2d0c03;
+  --theme-shadow: 0 28px 80px -12px rgba(45, 12, 3, 0.55);
+}
+
+/* Theme 6: મોગરા-ચંદન (Mogra Chandan) */
+[data-theme="mogra-chandan"] {
+  --theme-primary: #8b5e34;
+  --theme-primary-deep: #422518;
+  --theme-hero-mid: #5a3423;
+  --theme-footer-end: #221109;
+  --theme-accent: #c9a227;
+  --theme-accent-bright: #f3de8a;
+  --theme-secondary: #b5495b;
+  --theme-botanical: #5b6d3c;
+  --theme-bg: #fcf9f2;
+  --theme-bg-alt: #f3e9d8;
+  --theme-surface: #fffefb;
+  --theme-text: #2c180f;
+  --theme-text-muted: #684a3b;
+  --theme-border: rgba(182, 138, 60, 0.45);
+  --theme-backdrop-from: #351d12;
+  --theme-backdrop-via: #4f2c1c;
+  --theme-backdrop-to: #201009;
+  --theme-shadow: 0 28px 80px -12px rgba(34, 17, 9, 0.55);
+}
+
+/* Theme 7: રાજવાડી નીલમ (Rajwadi Neelam) */
+[data-theme="navratri-neela"] {
+  --theme-primary: #1a3a6e;
+  --theme-primary-deep: #0d1e3d;
+  --theme-hero-mid: #142c54;
+  --theme-footer-end: #071022;
+  --theme-accent: #d9ac32;
+  --theme-accent-bright: #f6e39c;
+  --theme-secondary: #c41e3a;
+  --theme-botanical: #3e6b3c;
+  --theme-bg: #f6f8fc;
+  --theme-bg-alt: #e6ecf8;
+  --theme-surface: #fcfdff;
+  --theme-text: #0c1b36;
+  --theme-text-muted: #405375;
+  --theme-border: rgba(201, 162, 39, 0.48);
+  --theme-backdrop-from: #0a1730;
+  --theme-backdrop-via: #142a52;
+  --theme-backdrop-to: #060e1f;
+  --theme-shadow: 0 28px 80px -12px rgba(7, 16, 34, 0.58);
+}
+
+@theme inline {
+  --color-kumkum: var(--kumkum-red);
+  --color-maroon: var(--deep-maroon);
+  --color-haldi: var(--haldi-yellow);
+  --color-gold: var(--royal-gold);
+  --color-ivory: var(--ivory-cream);
+  --color-mehndi: var(--mehndi-green);
+  --color-saffron: var(--saffron);
+
+  --color-theme-primary: var(--theme-primary);
+  --color-theme-deep: var(--theme-primary-deep);
+  --color-theme-accent: var(--theme-accent);
+  --color-theme-secondary: var(--theme-secondary);
+  --color-theme-bg: var(--theme-bg);
+  --color-theme-surface: var(--theme-surface);
+  --color-theme-text: var(--theme-text);
+  --color-theme-muted: var(--theme-text-muted);
+
+  --font-display-gu: var(--font-shrikhand), var(--font-noto-serif-gu), serif;
+  --font-serif-gu: var(--font-noto-serif-gu), serif;
+  --font-body-gu: var(--font-hind-vadodara), var(--font-noto-sans-gu), sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  background-color: var(--theme-backdrop-to);
+  color: var(--theme-text);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Gujarati-safe typography defaults */
+.font-gu-display {
+  font-family: var(--font-shrikhand), var(--font-noto-serif-gu), serif;
+  line-height: 1.55;
+  padding-top: 0.14em;
+  padding-bottom: 0.18em;
+}
+
+.font-gu-serif {
+  font-family: var(--font-noto-serif-gu), serif;
+  line-height: 1.65;
+}
+
+.font-gu-body {
+  font-family: var(--font-hind-vadodara), var(--font-noto-sans-gu), sans-serif;
+  line-height: 1.75;
+}
+
+/* Shimmering Gold Headings with Gujarati Matra Safe Padding */
+.text-gold-gradient {
+  background-image: var(--gold-gradient);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1.58;
+  padding-top: 0.16em;
+  padding-bottom: 0.22em;
+  display: inline-block;
+}
+
+.text-gold-gradient-light {
+  background-image: var(--gold-gradient-dark-bg);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1.58;
+  padding-top: 0.16em;
+  padding-bottom: 0.22em;
+  display: inline-block;
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gold-shimmer {
+  animation: goldShimmer 6s ease-in-out infinite;
+}
+
+@keyframes diyaFlicker {
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1) translateY(0);
+    opacity: 0.95;
+  }
+  25% {
+    transform: scaleY(1.07) scaleX(0.95) translateY(-0.5px);
+    opacity: 1;
+  }
+  50% {
+    transform: scaleY(0.94) scaleX(1.04) translateY(0.4px);
+    opacity: 0.88;
+  }
+  75% {
+    transform: scaleY(1.05) scaleX(0.97) translateY(-0.3px);
+    opacity: 0.98;
+  }
+}
+
+.animate-diya-flame {
+  transform-origin: center bottom;
+  animation: diyaFlicker 2.4s ease-in-out infinite;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(var(--petal-drift, 28px), 98dvh, 0) rotate(var(--petal-rot, 240deg));
+    opacity: 0;
+  }
+}
+
+.animate-petal-fall {
+  animation: petalFall var(--petal-dur, 11s) linear var(--petal-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.mobile-scroll-container {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 162, 39, 0.35) transparent;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+
+.mobile-scroll-container::-webkit-scrollbar {
+  width: 4px;
+}
+
+.mobile-scroll-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mobile-scroll-container::-webkit-scrollbar-thumb {
+  background: rgba(201, 162, 39, 0.4);
+  border-radius: 9999px;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Elders Easy-Read Font Scaling inside MobileFrame */
+[data-font-scale="large"] .font-gu-body {
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+
+[data-font-scale="large"] .font-gu-serif {
+  letter-spacing: 0.01em;
+}
+
+/* Tactile Luxury Silk & Handmade Paper Grain + Embossed Foil Sheen */
+.luxury-paper-grain {
+  background-image:
+    radial-gradient(rgba(201, 162, 39, 0.09) 1px, transparent 0),
+    radial-gradient(rgba(90, 15, 30, 0.045) 0.75px, transparent 0);
+  background-size: 22px 22px, 15px 15px;
+  background-position: 0 0, 7px 11px;
+}
+
+.card-embossed-ivory {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(201, 162, 39, 0.22),
+    0 10px 30px -6px rgba(42, 8, 16, 0.1);
+}
+
+.card-embossed-royal {
+  box-shadow:
+    inset 0 1px 0 rgba(246, 227, 156, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 14px 34px -8px rgba(10, 2, 5, 0.55);
+}
+
+@keyframes foilSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  45%,
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.animate-foil-sweep {
+  animation: foilSweep 7.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gold-shimmer,
+  .animate-diya-flame,
+  .animate-petal-fall,
+  .animate-foil-sweep {
+    animation: none !important;
+  }
+
+  .mobile-scroll-container {
+    scroll-behavior: auto !important;
+  }
+}
