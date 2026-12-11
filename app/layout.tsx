@@ -6,6 +6,7 @@ import {
   Shrikhand,
 } from "next/font/google";
 import "./globals.css";
+import { getSiteUrl, SITE_NAME } from "@/lib/site-url";
 
 const shrikhand = Shrikhand({
   weight: "400",
@@ -33,15 +34,18 @@ const notoSansGujarati = Noto_Sans_Gujarati({
   display: "swap",
 });
 
+const ROOT_TITLE = "લગ્નલેખન • શાહી ગુજરાતી ડિજિટલ લગ્ન કંકોત્રી";
+const ROOT_DESCRIPTION =
+  "પરંપરાગત ગુજરાતી સ્નેહ અને આધુનિક ડિજિટલ કલાત્મકતાથી સજાવેલી શાહી લગ્ન કંકોત્રી — ૭ ગુજરાતી થીમ્સ, સંગીત અને RSVP સાથે";
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://lagnalekhan.in"),
+  metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "લગ્નલેખન • શાહી ગુજરાતી ડિજિટલ લગ્ન કંકોત્રી",
-    template: "%s | લગ્નલેખન (lagnalekhan.in)",
+    default: ROOT_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "પરંપરાગત ગુજરાતી સ્નેહ અને આધુનિક ડિજિટલ કલાત્મકતાથી સજાવેલી શાહી લગ્ન કંકોત્રી — lagnalekhan.in",
-  applicationName: "લગ્નલેખન (lagnalekhan.in)",
+  description: ROOT_DESCRIPTION,
+  applicationName: SITE_NAME,
   keywords: [
     "ગુજરાતી લગ્ન કંકોત્રી",
     "ડિજિટલ કંકોત્રી",
@@ -49,6 +53,29 @@ export const metadata: Metadata = {
     "lagnalekhan.in",
     "શાહી ગુજરાતી કંકોત્રી",
   ],
+  openGraph: {
+    type: "website",
+    locale: "gu_IN",
+    siteName: SITE_NAME,
+    title: ROOT_TITLE,
+    description: ROOT_DESCRIPTION,
+    url: "/",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: ROOT_TITLE,
+        type: "image/png",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: ROOT_TITLE,
+    description: ROOT_DESCRIPTION,
+    images: ["/opengraph-image"],
+  },
 };
 
 export const viewport: Viewport = {

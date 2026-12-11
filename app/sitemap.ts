@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { getAllWeddings } from "@/data/weddings";
+import { getSiteUrl } from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://lagnalekhan.in";
+  const baseUrl = getSiteUrl();
   const weddings = getAllWeddings();
 
   return [
